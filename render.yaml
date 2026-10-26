@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: sporhakkin
+    runtime: node
+    region: frankfurt
+    plan: starter
+    buildCommand: node --version
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SPORHAKKI_DATA_DIR
+        value: /var/data
+      - key: SPORHAKKI_ALLOWED_ORIGINS
+        value: https://cosmic-sunburst-18e027.netlify.app
+      - key: SPORHAKKI_ADMIN_EMAIL
+        sync: false
+      - key: SPORHAKKI_ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: sporhakkin-data
+      mountPath: /var/data
+      sizeGB: 1

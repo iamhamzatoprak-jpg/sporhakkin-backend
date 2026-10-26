@@ -1,0 +1,25 @@
+SPORHAKKIN - bulut sunucuya geçiş
+
+Bu klasörde Render için sunucu ayarı hazır. Henüz herhangi bir sunucuya yüklenmedi ve başvurular kapalı.
+
+Neden Render?
+- Mevcut Node.js + SQLite sistemi küçük değişiklikle çalışır.
+- 1 GB kalıcı disk, başvuruları ve yüklenen dosyaları yeniden başlatma/yayınlamalardan sonra korur.
+- Bölge Frankfurt seçildi.
+- Netlify sayfası başvuruları Render sunucusuna bağlanacak.
+
+Render kurulumu için gerekenler:
+1. Bu klasörün içeriğini GitHub'da özel (private) bir depoya yükle. data klasörü veritabanı bilgileri içerdiği için .gitignore ile dışarıda tutulur.
+2. Render'da New > Blueprint seçip bu özel GitHub deposunu bağla; render.yaml ayarlarını kullan.
+3. İlk kurulumda sorulursa SPORHAKKI_ADMIN_EMAIL alanına kullanacağın e-postayı, SPORHAKKI_ADMIN_PASSWORD alanına en az 12 karakterli yeni bir parola gir. Parolayı kimseyle paylaşma.
+4. Render servisi açılınca sana verilen https://....onrender.com adresini kopyala.
+5. Netlify'daki kurum-basvuru.html içindeki sporhakkin-api-base meta alanına bu adresi yaz, dosyayı Netlify'a yeniden yükle.
+6. Netlify adresin değişirse Render'daki SPORHAKKI_ALLOWED_ORIGINS değerini de güncelle.
+7. https://....onrender.com/healthz adresinde "ok" görünce sunucu çalışıyor; yönetim paneli https://....onrender.com/admin.html adresinde açılır.
+
+Önemli:
+- Render dağıtımı başvuru ve bağış alımını kendiliğinden açmaz. İlk ayarlar varsayılan olarak kapalıdır.
+- Gerçek işletmeci/veri sorumlusu ve hukuken incelenmiş KVKK metni olmadan yönetim panelinden başvuru alımını açma.
+- Bağış/ödeme, IBAN veya kampanya yayını bu sürümde yoktur.
+- Render'daki ücretli sunucu ve kalıcı disk için hizmet oluşturma ekranında aylık tutarı kontrol et; servis ücretsiz planla kalıcı disk kullanamaz.
+- GitHub deposu özel olmalı. Veritabanı ve belge dosyaları GitHub'a yüklenmemeli.
