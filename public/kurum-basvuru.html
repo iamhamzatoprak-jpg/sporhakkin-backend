@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153d32"><meta name="sporhakkin-api-base" content="">
+<title>Kurum başvurusu · SPORHAKKIN</title>
+<style>
+:root{--pine:#153d32;--deep:#102f28;--lime:#d8ef72;--cream:#f7f6ef;--paper:#fffef9;--ink:#1b2922;--muted:#6c786f;--line:#e4e8dd;--orange:#f47f50}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}.wrap{width:min(760px,calc(100% - 32px));margin:auto}.top{background:var(--deep);color:#ecf2e8;padding:12px 0;font-size:12px}.top a{color:var(--lime);text-decoration:none}.page{padding:36px 0 60px}.brand{font-weight:850;color:var(--pine);text-decoration:none;font-size:15px}.kicker{color:#78954f;font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;margin-top:28px}h1{font-size:clamp(34px,6vw,56px);line-height:1;letter-spacing:-.06em;margin:10px 0 14px}.lead{max-width:620px;color:var(--muted);font-size:14px}.notice{border:1px solid #ecd8ad;background:#fff4dc;color:#6d512a;border-radius:15px;padding:16px;margin:22px 0;font-size:12px}.notice strong{display:block;margin-bottom:5px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 14px 40px #1835280a}h2{font-size:18px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}label{font-size:11px;font-weight:750}input,select,textarea{font:inherit;font-size:13px;color:var(--ink);background:white;border:1px solid #dce2d7;border-radius:10px;padding:11px 12px;outline:0}input:focus,select:focus,textarea:focus{border-color:#71904b;box-shadow:0 0 0 3px #71904b22}textarea{min-height:115px;resize:vertical}.hint{font-size:10px;color:var(--muted);line-height:1.5}.privacy{background:#f1f3ec;border-radius:13px;padding:14px;font-size:11px;color:#4c5b50;margin:17px 0}.privacy a{color:#385a3c;font-weight:750}.check{display:flex;align-items:flex-start;gap:9px;font-size:11px}.check input{margin-top:3px;accent-color:var(--pine)}button{font:inherit;border:0;border-radius:999px;background:var(--pine);color:white;padding:13px 18px;font-weight:800;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.submit{margin-top:17px;width:100%}.status{padding:16px;border-radius:13px;margin:16px 0;font-size:12px}.status.good{background:#e9f4e5;color:#30532f}.status.bad{background:#fff0e8;color:#81472f}.hidden{display:none!important}.back{display:inline-block;margin-top:20px;color:#53664f;font-size:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:18px}.page{padding-top:25px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="/">← SPORHAKKIN ana sayfa</a> <span>· Kurum başvuru sistemi</span></div></div>
+<main class="wrap page">
+<a class="brand" href="/">SPORHAKKIN</a>
+<div class="kicker">Kulüpler ve spor kurumları</div>
+<h1>İhtiyacınızı<br>başvuruya dönüştürün.</h1>
+<p class="lead">Başvurunuz önce yönetim ekibinin incelemesine düşer. Formu göndermek ilanı veya bağış kampanyasını otomatik olarak açmaz.</p>
+<div class="notice"><strong>Bağış ve ödeme bu sistemde kapalıdır.</strong>Kulüp kaydı, yetki, ihtiyaç belgeleri ve yardım toplama/ödeme yolu incelenmeden hiçbir kampanya yayımlanmaz. Sporcu çocukların isimlerini, kimlik veya sağlık bilgilerini göndermeyin.</div>
+<div id="closed" class="card hidden"><h2>Başvurular şu an açık değil</h2><p class="sub">SPORHAKKIN yöneticisi işletmeci ve KVKK bilgilerini tamamlayıp başvuru alımını açtığında bu form kullanılabilecek.</p></div>
+<form id="application" class="card hidden">
+<h2>Kurum bilgileri</h2><p class="sub">Başvuru, kulübünüz adına yetkili kişi tarafından gönderilmelidir.</p>
+<div class="grid">
+<div class="field wide"><label for="clubName">Kulübün resmi tam adı *</label><input id="clubName" name="clubName" maxlength="180" autocomplete="organization" required></div>
+<div class="field"><label for="city">İl *</label><input id="city" name="city" maxlength="80" required></div>
+<div class="field"><label for="sport">Branş *</label><input id="sport" name="sport" maxlength="100" placeholder="Örn. basketbol" required></div>
+<div class="field"><label for="contactName">Başvuru yetkilisinin adı soyadı *</label><input id="contactName" name="contactName" maxlength="120" autocomplete="name" required></div>
+<div class="field"><label for="contactEmail">İletişim e-postası *</label><input id="contactEmail" name="contactEmail" type="email" maxlength="254" autocomplete="email" required></div>
+<div class="field"><label for="contactPhone">Telefon *</label><input id="contactPhone" name="contactPhone" type="tel" maxlength="40" autocomplete="tel" required></div>
+<div class="field"><label for="clubUrl">Kulübün web sitesi veya resmi sosyal medya bağlantısı</label><input id="clubUrl" name="clubUrl" type="url" maxlength="300" placeholder="https://"></div>
+<div class="field"><label for="needType">İhtiyaç türü *</label><select id="needType" name="needType" required><option value="">Seçin</option><option>Ekipman</option><option>Spor katılım gideri</option><option>Tesis veya ulaşım</option><option>Gönüllü desteği</option><option>Etkinlik</option><option>Diğer</option></select></div>
+<div class="field wide"><label for="needTitle">İhtiyaç başlığı *</label><input id="needTitle" name="needTitle" maxlength="160" placeholder="Örn. U14 takımı için sezonluk antrenman ekipmanı" required></div>
+<div class="field wide"><label for="needDescription">İhtiyacı, kimlerin yararlanacağını ve maliyet hesabını açıklayın *</label><textarea id="needDescription" name="needDescription" maxlength="2000" required></textarea><span class="hint">Sporcu isimlerini veya sağlık/kimlik bilgilerini yazmayın.</span></div>
+<div class="field"><label for="targetAmount">Tahmini toplam tutar (TL)</label><input id="targetAmount" name="targetAmount" type="number" min="0" max="50000000" step="1" placeholder="Henüz belli değilse boş bırak"></div>
+<div class="field"><label for="documents">Destekleyici belge (en fazla 3 dosya)</label><input id="documents" name="documents" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" multiple><span class="hint">Kulüp kayıt/yetki kararı ve fiyat teklifi gibi belgeler. Yalnızca PDF, PNG veya JPG; dosya başına en fazla 2 MB.</span></div>
+</div>
+<div class="privacy"><b>Veri sorumlusu:</b> <span id="operatorName"></span><br><b>İletişim:</b> <a id="operatorEmail"></a><br>Başvuruda verdiğiniz bilgiler, başvurunun incelenmesi ve kulüple iletişim amacıyla saklanır. Ayrıntılı bilgi için <a href="/kvkk-aydinlatma.html">KVKK aydınlatma metnini</a> okuyun. Başvurular yönetici panelinde saklanır; bu form bağış veya ödeme almaz.</div>
+<label class="check"><input id="authorized" type="checkbox" required><span>Kulüp adına başvuru yapmaya yetkili olduğumu ve verdiğim bilgilerin doğru olduğunu onaylıyorum.</span></label>
+<div id="formStatus" class="status hidden" role="status" aria-live="polite"></div>
+<button id="send" class="submit" type="submit">Başvuruyu gönder</button>
+</form>
+<a class="back" href="/">← Ana sayfaya dön</a>
+</main>
+<script>
+const closedBox=document.getElementById('closed');
+const form=document.getElementById('application');
+const statusBox=document.getElementById('formStatus');
+function showMessage(message,good){statusBox.textContent=message;statusBox.className='status '+(good?'good':'bad');statusBox.classList.remove('hidden');}
+const apiBase=(document.querySelector('meta[name="sporhakkin-api-base"]')?.content||'').trim().replace(/\/+$/,'');
+const apiUrl=path=>apiBase+path;
+async function fileToObject(file){
+  const buffer=await file.arrayBuffer();
+  const bytes=new Uint8Array(buffer);
+  let binary='';
+  for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
+  return {name:file.name,type:file.type,data:btoa(binary)};
+}
+(async()=>{
+  try{
+    const response=await fetch(apiUrl('/api/public-settings'),{cache:'no-store'});
+    const config=await response.json();
+    if(config.intakeEnabled){
+      document.getElementById('operatorName').textContent=config.operatorName;
+      const email=document.getElementById('operatorEmail');email.textContent=config.operatorEmail;email.href='mailto:'+config.operatorEmail;
+      form.classList.remove('hidden');
+    }else closedBox.classList.remove('hidden');
+  }catch{closedBox.classList.remove('hidden');}
+})();
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=document.getElementById('send');button.disabled=true;button.textContent='Gönderiliyor…';
+  try{
+    const fd=new FormData(form);
+    const files=Array.from(document.getElementById('documents').files);
+    const documents=await Promise.all(files.map(fileToObject));
+    const payload={
+      clubName:fd.get('clubName'),city:fd.get('city'),sport:fd.get('sport'),
+      contactName:fd.get('contactName'),contactEmail:fd.get('contactEmail'),contactPhone:fd.get('contactPhone'),
+      clubUrl:fd.get('clubUrl'),needType:fd.get('needType'),needTitle:fd.get('needTitle'),
+      needDescription:fd.get('needDescription'),targetAmount:fd.get('targetAmount'),documents
+    };
+    const response=await fetch(apiUrl('/api/applications'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||'Başvuru gönderilemedi.');
+    showMessage('Başvuru kaydedildi. Kod: '+result.id+'. Yönetim ekibi inceleyip sana verdiğin e-posta veya telefon üzerinden dönecek. Bağış kampanyası otomatik açılmaz.',true);
+    form.reset();
+  }catch(error){showMessage(error.message||'Bağlantı kurulamadı. Daha sonra tekrar dene.',false);}
+  finally{button.disabled=false;button.textContent='Başvuruyu gönder';}
+});
+</script>
+</body></html>

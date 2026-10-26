@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153d32">
+<title>Yönetim paneli · SPORHAKKIN</title>
+<style>
+:root{--pine:#153d32;--deep:#102f28;--lime:#d8ef72;--cream:#f7f6ef;--paper:#fffef9;--ink:#1b2922;--muted:#6c786f;--line:#e4e8dd;--orange:#f47f50}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{background:var(--deep);color:white;padding:14px 0}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:850;color:white;text-decoration:none}.top-actions{display:flex;gap:8px;align-items:center}.btn{font:inherit;font-size:11px;font-weight:800;border:0;border-radius:999px;background:var(--lime);color:var(--pine);padding:10px 14px;cursor:pointer}.btn.secondary{background:#e8eee5}.btn.danger{background:#f9ded5;color:#843f29}.page{padding:28px 0 60px}h1{font-size:clamp(28px,4vw,38px);line-height:1.05;letter-spacing:-.05em;margin:0 0 6px}.lead{color:var(--muted);font-size:12px;margin:0}.alert{background:#fff2d9;color:#715229;border:1px solid #eed9ad;padding:13px 15px;border-radius:13px;font-size:11px;margin:16px 0 20px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px}.metric b{display:block;font-size:21px;color:var(--pine)}.metric span{font-size:10px;color:var(--muted)}.layout{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}.panel h2{font-size:15px;margin:0 0 12px;letter-spacing:-.02em}.panel h3{font-size:12px;margin:0 0 8px}.list{display:flex;flex-direction:column;gap:7px;max-height:650px;overflow:auto}.item{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:12px;padding:11px;cursor:pointer;color:var(--ink)}.item.active{border-color:#78954f;box-shadow:0 0 0 2px #78954f20}.item b{display:block;font-size:11px}.item span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{display:inline-block;border-radius:99px;padding:4px 7px;font-size:9px;font-weight:800;background:#edf1e8;color:#40583a;margin-top:6px}.tag.new{background:#fff1da;color:#795829}.tag.rejected{background:#f9e1da;color:#81462f}.empty{padding:22px;text-align:center;color:var(--muted);font-size:11px;background:#f4f5ef;border-radius:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field.wide{grid-column:1/-1}label{font-size:10px;font-weight:800}input,select,textarea{font:inherit;font-size:12px;border:1px solid #dce2d7;border-radius:9px;padding:9px 10px;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}.checklist{display:grid;gap:8px;background:#f2f4ee;border-radius:12px;padding:12px;margin:12px 0}.check{display:flex;align-items:flex-start;gap:8px;font-size:10px;color:#46564b}.check input{margin-top:1px;accent-color:var(--pine)}.docs{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.docs a{font-size:10px;color:#315e3a;background:#edf4e8;border-radius:8px;padding:7px 9px;text-decoration:none}.message{font-size:11px;padding:10px;border-radius:10px;margin-top:10px;background:#e8f2e2;color:#3c5c31}.message.bad{background:#fff0e8;color:#81472f}.hidden{display:none!important}.login{max-width:400px;margin:50px auto;background:var(--paper);border:1px solid var(--line);padding:23px;border-radius:17px}.login h1{font-size:25px}.notification-status{font-size:10px;color:#dcebd8}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.smallnote{font-size:10px;color:var(--muted);line-height:1.6;margin:0 0 12px}.application-detail{min-height:160px}.email{color:#406242}.switchline{display:flex;align-items:flex-start;gap:8px;font-size:10px;margin:8px 0}@media(max-width:850px){.layout{grid-template-columns:1fr}.list{max-height:260px}.row{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr 1fr}}@media(max-width:540px){.top .wrap{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">SPORHAKKIN · Yönetim</a><div class="top-actions"><span id="notificationStatus" class="notification-status">Bildirimler panel açıkken çalışır</span><button id="notifyButton" class="btn secondary hidden">Tarayıcı bildirimlerini aç</button><button id="logout" class="btn danger hidden">Çıkış yap</button></div></div></header>
+<main class="wrap page">
+<section id="loginSection" class="login hidden">
+<h1>Yönetici girişi</h1><p class="lead">Bu panel yalnızca SPORHAKKIN yöneticisi içindir.</p>
+<form id="loginForm"><div class="field"><label for="email">Yönetici e-postası</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Parola</label><input id="password" type="password" autocomplete="current-password" required></div><div id="loginMessage" class="message bad hidden"></div><button class="btn" type="submit">Giriş yap</button></form>
+</section>
+<section id="dashboard" class="hidden">
+<h1>Kurum başvuruları</h1><p class="lead">Yeni başvurular bu panelde görünür. Panel açıkken tarayıcı bildirimi de alabilirsin.</p>
+<div class="alert"><b>Bağış/ödeme almıyor.</b> Bu panel başvuru ve belge incelemesi içindir. “Kulüp/ihtiyaç doğrulandı” durumu tek başına kampanya yayınlama veya bağış toplama izni değildir.</div>
+<div class="metrics"><div class="metric"><b id="countNew">0</b><span>Yeni başvuru</span></div><div class="metric"><b id="countReview">0</b><span>İncelemede / ek bilgi</span></div><div class="metric"><b id="countVerified">0</b><span>Kontrolleri tamamlanan</span></div></div>
+<div class="layout">
+<section class="panel"><h2>Başvurular <button id="refresh" class="btn secondary" style="float:right">Yenile</button></h2><div id="applicationList" class="list"><div class="empty">Başvurular yükleniyor…</div></div></section>
+<section class="panel application-detail"><h2 id="detailTitle">Bir başvuru seç</h2><p id="detailMeta" class="smallnote">Kulüp bilgilerini ve kontrol belgelerini görmek için soldan başvuruya tıkla.</p><div id="detail"></div></section>
+</div>
+<section class="panel" style="margin-top:14px"><h2>Başvuru sistemi ayarları</h2><p class="smallnote">Gerçek başvuru açmadan önce veri sorumlusu bilgilerini gir ve KVKK aydınlatma metnindeki alanları tamamlayıp kontrol ettir. Buradaki ayar yalnızca kulüp başvuru formunu açar; bağış veya ödeme açmaz.</p>
+<form id="settingsForm"><div class="settings-grid"><div class="field"><label for="operatorName">Sitenin gerçek işletmecisi / veri sorumlusu (tam ad veya unvan)</label><input id="operatorName" maxlength="180" placeholder="[Gerçek kişi adı veya tüzel kişi unvanı]"></div><div class="field"><label for="operatorEmail">Başvuru ve veri sorumlusu iletişim e-postası</label><input id="operatorEmail" type="email" maxlength="254" placeholder="ornek@kulup.org"></div></div>
+<label class="switchline"><input id="privacyReviewed" type="checkbox"><span>KVKK aydınlatma sayfasındaki veri sorumlusu, amaç, hukuki sebep, aktarım ve saklama bilgilerini tamamladım ve hukuki incelemesini yaptırdım.</span></label>
+<label class="switchline"><input id="intakeEnabled" type="checkbox"><span>Kurum başvuru formunu aç.</span></label>
+<div id="settingsMessage" class="message hidden"></div><button class="btn" type="submit">Ayarları kaydet</button></form></section>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let apps=[];
+let selectedId=null;
+let initialLoad=true;
+const knownIds=new Set();
+async function api(path,options={}){
+  const response=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})},credentials:'same-origin',cache:'no-store'});
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw new Error(data.error||'İstek tamamlanamadı.');
+  return data;
+}
+function message(id,text,good=false){const el=$(id);el.textContent=text;el.className='message'+(good?'':' bad');el.classList.remove('hidden')}
+function statusText(s){return s==='verified'?'Kontroller tamam':s==='more_info'?'Ek bilgi gerekli':s==='rejected'?'Uygun bulunmadı':'Yeni'}
+async function showDashboard(){
+  $('loginSection').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');$('notifyButton').classList.remove('hidden');
+  await loadSettings();await loadApplications();setInterval(loadApplications,12000);
+}
+async function loadApplications(){
+  try{
+    const data=await api('/api/admin/applications',{method:'GET'});
+    apps=data.applications;
+    const fresh=apps.filter(app=>app.status==='new'&&!knownIds.has(app.id));
+    for(const app of apps)knownIds.add(app.id);
+    renderList();
+    $('countNew').textContent=apps.filter(app=>app.status==='new').length;
+    $('countReview').textContent=apps.filter(app=>app.status==='more_info').length;
+    $('countVerified').textContent=apps.filter(app=>app.status==='verified').length;
+    if(!initialLoad&&fresh.length&&('Notification'in window)&&Notification.permission==='granted'){
+      for(const app of fresh)new Notification('Yeni SPORHAKKIN başvurusu',{body:app.clubName+' · '+app.city,tag:app.id});
+    }
+    initialLoad=false;
+  }catch(error){if(error.message.includes('Yönetici'))showLogin();else console.error(error)}
+}
+function renderList(){
+  const host=$('applicationList');host.replaceChildren();
+  if(!apps.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Henüz başvuru yok.';host.append(empty);return}
+  for(const app of apps){
+    const button=document.createElement('button');button.type='button';button.className='item'+(app.id===selectedId?' active':'');
+    const name=document.createElement('b');name.textContent=app.clubName;
+    const meta=document.createElement('span');meta.textContent=app.city+' · '+app.sport+' · '+new Date(app.createdAt).toLocaleString('tr-TR');
+    const tag=document.createElement('i');tag.className='tag '+app.status;tag.textContent=statusText(app.status);
+    button.append(name,meta,tag);button.addEventListener('click',()=>renderDetail(app.id));host.append(button);
+  }
+}
+function addField(container,labelText,value,wide=false){
+  const box=document.createElement('div');box.className='field'+(wide?' wide':'');
+  const label=document.createElement('label');label.textContent=labelText;
+  const input=document.createElement(wide?'textarea':'input');input.value=value||'';input.readOnly=true;
+  box.append(label,input);container.append(box);
+}
+function renderDetail(id){
+  const app=apps.find(item=>item.id===id);if(!app)return;
+  selectedId=id;renderList();
+  $('detailTitle').textContent=app.clubName;
+  $('detailMeta').textContent='Başvuru kodu: '+app.id+' · '+new Date(app.createdAt).toLocaleString('tr-TR');
+  const detail=$('detail');detail.replaceChildren();
+  const row=document.createElement('div');row.className='row';detail.append(row);
+  addField(row,'İl / branş',app.city+' · '+app.sport);
+  addField(row,'İhtiyaç türü',app.needType);
+  addField(row,'Yetkili kişi',app.contactName);
+  const emailBox=document.createElement('div');emailBox.className='field';const emailLabel=document.createElement('label');emailLabel.textContent='İletişim';const email=document.createElement('a');email.className='email';email.href='mailto:'+app.contactEmail;email.textContent=app.contactEmail+' · '+app.contactPhone;emailBox.append(emailLabel,email);row.append(emailBox);
+  if(app.clubUrl){const linkBox=document.createElement('div');linkBox.className='field';const ll=document.createElement('label');ll.textContent='Resmi bağlantı';const link=document.createElement('a');link.href=app.clubUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent=app.clubUrl;linkBox.append(ll,link);row.append(linkBox)}
+  addField(row,'İhtiyaç başlığı',app.needTitle,true);
+  addField(row,'İhtiyaç açıklaması',app.needDescription,true);
+  addField(row,'Hedef tutar',app.targetAmount==null?'Belirtilmedi':Number(app.targetAmount).toLocaleString('tr-TR')+' TL');
+  const docs=document.createElement('div');docs.className='docs wide';
+  if(app.documents.length){for(const doc of app.documents){const a=document.createElement('a');a.href='/api/admin/documents/'+doc.id;a.textContent='Belgeyi indir: '+doc.filename;docs.append(a)}}else{const no=document.createElement('span');no.className='smallnote';no.textContent='Ek belge yok.';docs.append(no)}
+  row.append(docs);
+  const checks=document.createElement('div');checks.className='checklist wide';checks.innerHTML='<b>Doğrulama kontrol listesi</b>';
+  const checkItems=[
+    ['clubRegistryChecked','Kulübün resmi kaydı doğrulandı',app.clubRegistryChecked],
+    ['representativeChecked','Başvuru yetkilisinin kulüp adına yetkisi doğrulandı',app.representativeChecked],
+    ['needEvidenceChecked','İhtiyaç ve fiyat/teklif belgeleri incelendi',app.needEvidenceChecked],
+    ['fundraisingRouteChecked','Bağış toplama izni/istisnası ve ödeme akışı yazılı olarak netleşti',app.fundraisingRouteChecked]
+  ];
+  for(const [idKey,text,checked] of checkItems){const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.id='check_'+idKey;input.checked=Boolean(checked);const span=document.createElement('span');span.textContent=text;label.append(input,span);checks.append(label)}
+  detail.append(checks);
+  const actionRow=document.createElement('div');actionRow.className='row';
+  const statusField=document.createElement('div');statusField.className='field';const sl=document.createElement('label');sl.textContent='Başvuru durumu';const select=document.createElement('select');select.id='applicationStatus';
+  for(const [value,labelText] of [['new','Yeni'],['more_info','Ek bilgi gerekli'],['verified','Kulüp ve başvuru kontrolleri tamam'],['rejected','Uygun bulunmadı']]){const option=document.createElement('option');option.value=value;option.textContent=labelText;select.append(option)}
+  select.value=app.status;statusField.append(sl,select);actionRow.append(statusField);
+  const noteField=document.createElement('div');noteField.className='field';const nl=document.createElement('label');nl.textContent='Yönetici notu (özel)';const textarea=document.createElement('textarea');textarea.id='adminNotes';textarea.maxLength=3000;textarea.value=app.adminNotes||'';textarea.placeholder='Eksik evrakı veya kontrol sonucunu yaz.';noteField.append(nl,textarea);actionRow.append(noteField);detail.append(actionRow);
+  const save=document.createElement('button');save.className='btn';save.textContent='Kontrolü kaydet';save.addEventListener('click',()=>saveApplication(app.id));detail.append(save);
+  const note=document.createElement('p');note.className='smallnote';note.textContent='“Kontroller tamam” yalnızca başvuru incelemesini gösterir; bağış kampanyası başlatmaz. Para toplama yetkisi ve ödeme modeli ayrıca doğrulanmalıdır.';detail.append(note);
+}
+async function saveApplication(id){
+  try{
+    await api('/api/admin/applications/'+id,{method:'PATCH',body:JSON.stringify({
+      status:$('applicationStatus').value,
+      clubRegistryChecked:$('check_clubRegistryChecked').checked,
+      representativeChecked:$('check_representativeChecked').checked,
+      needEvidenceChecked:$('check_needEvidenceChecked').checked,
+      fundraisingRouteChecked:$('check_fundraisingRouteChecked').checked,
+      adminNotes:$('adminNotes').value
+    })});
+    await loadApplications();renderDetail(id);alert('Kontrol kaydedildi.');
+  }catch(error){alert(error.message)}
+}
+async function loadSettings(){
+  const s=await api('/api/admin/settings',{method:'GET'});
+  $('operatorName').value=s.operatorName;$('operatorEmail').value=s.operatorEmail;$('privacyReviewed').checked=s.privacyReviewed;$('intakeEnabled').checked=s.intakeEnabled;
+}
+function showLogin(){
+  $('dashboard').classList.add('hidden');$('loginSection').classList.remove('hidden');$('logout').classList.add('hidden');$('notifyButton').classList.add('hidden');
+}
+$('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();const button=event.submitter;button.disabled=true;
+  try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('password').value})});$('password').value='';await showDashboard()}
+  catch(error){message('loginMessage',error.message)}
+  finally{button.disabled=false}
+});
+$('settingsForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  try{
+    await api('/api/admin/settings',{method:'POST',body:JSON.stringify({operatorName:$('operatorName').value,operatorEmail:$('operatorEmail').value,privacyReviewed:$('privacyReviewed').checked,intakeEnabled:$('intakeEnabled').checked})});
+    message('settingsMessage','Ayarlar kaydedildi.',true);await loadSettings();
+  }catch(error){message('settingsMessage',error.message)}
+});
+$('logout').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'})}catch{}showLogin()});
+$('refresh').addEventListener('click',loadApplications);
+$('notifyButton').addEventListener('click',async()=>{
+  if(!('Notification'in window)){ $('notificationStatus').textContent='Bu tarayıcı bildirimleri desteklemiyor.';return; }
+  const permission=await Notification.requestPermission();
+  $('notificationStatus').textContent=permission==='granted'?'Yeni başvurularda bildirim açık.':permission==='denied'?'Tarayıcı bildirim izni kapalı.':'Bildirim izni verilmedi.';
+});
+(async()=>{
+  try{await api('/api/admin/applications',{method:'GET'});await showDashboard()}
+  catch{showLogin()}
+})();
+</script>
+</body></html>
